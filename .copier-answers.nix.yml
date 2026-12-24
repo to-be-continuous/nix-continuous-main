@@ -1,0 +1,11 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: e8baa80
+_src_path: git@github.com:to-be-continuous/nix-template
+binary_cache: none
+ci_provider: both
+custom_packages_flake_url: ''
+default_branch: main
+default_host: default-host
+gitlab_kvm_tag: kvm
+project_description: Strict NixOS flake configuration
+project_name: nix-continuous-main
