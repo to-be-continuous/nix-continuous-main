@@ -23,7 +23,7 @@ jobs:
       - name: Generate SBOM and scan vulnerabilities
         run: |
           nix run github:tiiuae/sbomnix -- .#nixosConfigurations.default-host.config.system.build.toplevel --cdx=sbom.cdx.json
-          nix run github:tiiuae/sbomnix#vulnxscan -- sbom.cdx.json
+          nix run github:tiiuae/sbomnix#vulnxscan -- .#nixosConfigurations.default-host.config.system.build.toplevel
 
       - name: Upload CycloneDX SBOM artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
