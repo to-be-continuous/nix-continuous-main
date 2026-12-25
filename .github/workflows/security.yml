@@ -9,6 +9,7 @@ jobs:
   sbom-cve:
     name: Generate CycloneDX SBOM and Scan CVEs
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:

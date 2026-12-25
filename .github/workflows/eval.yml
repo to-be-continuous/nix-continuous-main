@@ -9,6 +9,7 @@ jobs:
   eval:
     name: Evaluate Flake and Unit Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
     env:
