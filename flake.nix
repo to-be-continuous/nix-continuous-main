@@ -94,23 +94,36 @@
         };
       };
 
-      flake = {
-        lib = import ./lib { inherit (inputs.nixpkgs) lib; };
+      flake =
+        let
+          mkHost =
+            {
+              hostPath,
+              system ? "x86_64-linux",
+              extraModules ? [ ],
+            }:
+            inputs.nixpkgs.lib.nixosSystem {
+              inherit system;
+              specialArgs = { inherit inputs; };
+              modules = [
+                inputs.sops-nix.nixosModules.sops
+                ./modules/common
+                hostPath
+              ]
+              ++ extraModules;
+            };
+        in
+        {
+          lib = import ./lib { inherit (inputs.nixpkgs) lib; };
 
-        tests = import ./tests/unit.nix {
-          inherit inputs;
-          inherit (inputs.nixpkgs) lib;
-        };
+          nixosModules.common = ./modules/common;
 
-        nixosConfigurations."default-host" = inputs.nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs; };
-          modules = [
-            inputs.sops-nix.nixosModules.sops
-            ./modules/common
-            ./hosts/default-host
-          ];
+          tests = import ./tests/unit.nix {
+            inherit inputs;
+            inherit (inputs.nixpkgs) lib;
+          };
+
+          nixosConfigurations."default-host" = mkHost { hostPath = ./hosts/default-host; };
         };
-      };
     };
 }
