@@ -25,8 +25,10 @@ pkgs.testers.runNixOSTest {
         + machine.succeed("systemctl --failed --no-pager")
     )
 
-    # 2. Verify firewall is active.
+    # 2. Verify firewall is active and no graphical display manager is running.
     machine.succeed("systemctl is-active firewall.service")
+    machine.fail("systemctl is-active display-manager.service")
+    machine.succeed("nixos-version")
 
     # 3. Record listening sockets for audit visibility.
     print(machine.succeed("ss -tulnp"))

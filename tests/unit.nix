@@ -32,6 +32,53 @@ in
     expected = [ ];
   };
 
+  testDefaultHostNoGraphicalStack = {
+    expr = {
+      xserver = defaultCfg.services.xserver.enable;
+      displayManager = defaultCfg.services.displayManager.enable;
+      sessions = defaultCfg.services.displayManager.sessionPackages;
+      fontconfig = defaultCfg.fonts.fontconfig.enable;
+    };
+    expected = {
+      xserver = false;
+      displayManager = false;
+      sessions = [ ];
+      fontconfig = false;
+    };
+  };
+
+  testDefaultHostMinimalBaseline = {
+    expr = {
+      documentation = defaultCfg.documentation.enable;
+      defaultPackages = defaultCfg.environment.defaultPackages;
+      nano = defaultCfg.programs.nano.enable;
+      networkManager = defaultCfg.networking.networkmanager.enable;
+      nixChannel = defaultCfg.nix.channel.enable;
+      nixosRebuild = defaultCfg.system.tools.nixos-rebuild.enable;
+    };
+    expected = {
+      documentation = false;
+      defaultPackages = [ ];
+      nano = false;
+      networkManager = false;
+      nixChannel = false;
+      nixosRebuild = true;
+    };
+  };
+
+  testDefaultHostHardenedSshDefaults = {
+    expr = {
+      enable = defaultCfg.services.openssh.enable;
+      permitRootLogin = defaultCfg.services.openssh.settings.PermitRootLogin;
+      passwordAuthentication = defaultCfg.services.openssh.settings.PasswordAuthentication;
+    };
+    expected = {
+      enable = false;
+      permitRootLogin = "no";
+      passwordAuthentication = false;
+    };
+  };
+
   testRejectsNixOSWarnings = {
     expr = lib.length (
       myLib.failingAssertions (evalWith {
