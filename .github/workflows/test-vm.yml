@@ -9,6 +9,7 @@ jobs:
   test-vm:
     name: Run NixOS VM Smoke Test
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     env:
